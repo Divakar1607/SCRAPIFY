@@ -1,0 +1,35 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — API Documentation{% endblock %}
+{% block page_title %}REST API Documentation{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="padding:1.5rem; margin-bottom:1.5rem;">
+  <h2 style="margin-top:0;">Authentication &amp; Rate Limiting</h2>
+  <p style="color:var(--text-secondary);">
+    Include <code>X-API-Key: {{ api_key }}</code> in request headers. Rate limit: <strong>60 requests/minute</strong> per IP.
+  </p>
+</div>
+
+<div class="grid-3">
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 class="gradient-text" style="margin-top:0;">POST /api/v1/scrape</h3>
+    <p style="color:var(--text-secondary); font-size:0.9rem;">Run a scraping task and return structured JSON.</p>
+    <pre class="html-code">{
+  "url": "https://example.com",
+  "extraction_type": "headlines",
+  "output_format": "json",
+  "demo_mode": true
+}</pre>
+  </div>
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 class="gradient-text" style="margin-top:0;">GET /api/v1/history</h3>
+    <p style="color:var(--text-secondary); font-size:0.9rem;">Retrieve persistent scraping history.</p>
+    <pre class="html-code">curl -H "X-API-Key: {{ api_key }}" \
+  http://127.0.0.1:5000/api/v1/history</pre>
+  </div>
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 class="gradient-text" style="margin-top:0;">GET /export/&lt;task_id&gt;/&lt;fmt&gt;</h3>
+    <p style="color:var(--text-secondary); font-size:0.9rem;">Download <code>txt</code>, <code>json</code>, <code>csv</code>, <code>xlsx</code>, or <code>pdf</code>.</p>
+  </div>
+</div>
+{% endblock %}

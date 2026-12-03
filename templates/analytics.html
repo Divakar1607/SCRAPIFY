@@ -1,0 +1,77 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — Analytics Studio{% endblock %}
+{% block page_title %}Data Visualization Studio{% endblock %}
+
+{% block content %}
+<div class="grid-4" style="margin-bottom:1.5rem;">
+  <div class="glass-card card-3d" style="padding:1.2rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Total URLs Processed</div>
+    <div style="font-size:1.8rem; font-weight:800;" class="gradient-text">{{ stats.total_tasks }}</div>
+  </div>
+  <div class="glass-card card-3d" style="padding:1.2rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Success Rate</div>
+    <div style="font-size:1.8rem; font-weight:800; color:#86EFAC;">{{ stats.success_rate }}%</div>
+  </div>
+  <div class="glass-card card-3d" style="padding:1.2rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Avg Response Time</div>
+    <div style="font-size:1.8rem; font-weight:800; color:var(--orange-light);">{{ stats.avg_response_ms }} ms</div>
+  </div>
+  <div class="glass-card card-3d" style="padding:1.2rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Failed Requests</div>
+    <div style="font-size:1.8rem; font-weight:800; color:#FCA5A5;">{{ stats.failed_requests }}</div>
+  </div>
+</div>
+
+<div class="grid-3">
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 style="margin-top:0;">Content Categories</h3>
+    <canvas id="catChart"></canvas>
+  </div>
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 style="margin-top:0;">Sentiment Distribution</h3>
+    <canvas id="sentChart"></canvas>
+  </div>
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 style="margin-top:0;">Tasks by Domain</h3>
+    <canvas id="domChart"></canvas>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+(async () => {
+  const res = await fetch("/api/statistics");
+  const data = await res.json();
+  const palette = ["#7C3AED", "#F97316", "#A855F7", "#FDBA74", "#4C1D95"];
+
+  new Chart(document.getElementById("catChart"), {
+    type: "doughnut",
+    data: {
+      labels: Object.keys(data.categories || {}),
+      datasets: [{ data: Object.values(data.categories || {}), backgroundColor: palette }],
+    },
+    options: { plugins: { legend: { labels: { color: "#F8FAFC" } } } }
+  });
+
+  new Chart(document.getElementById("sentChart"), {
+    type: "bar",
+    data: {
+      labels: Object.keys(data.sentiments || {}),
+      datasets: [{ label: "Records", data: Object.values(data.sentiments || {}), backgroundColor: ["#86EFAC", "#A855F7", "#FCA5A5"] }],
+    },
+    options: { scales: { x: { ticks: { color: "#B6AFC5" } }, y: { ticks: { color: "#B6AFC5" } } } }
+  });
+
+  new Chart(document.getElementById("domChart"), {
+    type: "bar",
+    data: {
+      labels: Object.keys(data.by_domain || {}),
+      datasets: [{ label: "Tasks", data: Object.values(data.by_domain || {}), backgroundColor: "#F97316" }],
+    },
+    options: { scales: { x: { ticks: { color: "#B6AFC5" } }, y: { ticks: { color: "#B6AFC5" } } } }
+  });
+})();
+</script>
+{% endblock %}

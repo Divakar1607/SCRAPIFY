@@ -1,0 +1,80 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — {{ page_heading }}{% endblock %}
+{% block page_title %}{{ page_heading }}{% endblock %}
+
+{% block content %}
+{% if mode in ['templates', 'scheduled', 'workspaces'] %}
+<section class="glass-card" style="padding:1.4rem; margin-bottom:1.5rem;">
+  <form id="manage-create-form" class="form-grid">
+    <div class="form-group">
+      <label for="m-name">Name</label>
+      <input type="text" id="m-name" class="input-control" placeholder="e.g. Tech News Daily" required />
+    </div>
+    <div class="form-group">
+      <label for="m-detail">URL / Selector / Schedule</label>
+      <input type="text" id="m-detail" class="input-control" placeholder="e.g. h2.title or https://example.com" required />
+    </div>
+    <div class="form-group" style="justify-content:flex-end;">
+      <button type="submit" class="btn btn-primary">+ Add {{ page_heading }}</button>
+    </div>
+  </form>
+</section>
+{% endif %}
+
+<section class="glass-card" style="padding:1.4rem;">
+  {% if items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Details</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.name or item.title or item.action or item.url or item.id }}</td>
+          <td style="color:var(--text-secondary);">
+            {{ item.detail or item.message or (item.size_kb ~ ' KB' if item.size_kb is defined else '') or item.created_at or item.timestamp }}
+          </td>
+          <td>
+            {% if mode == 'downloads' %}
+              <a href="/downloads/file/{{ item.name }}" class="btn btn-primary btn-sm">Download</a>
+            {% elif mode != 'audit' %}
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteManaged('{{ mode }}', '{{ item.id }}', this)">Delete</button>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--text-secondary);">No items found.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("manage-create-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/manage/{{ mode }}", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: document.getElementById("m-name").value,
+      detail: document.getElementById("m-detail").value,
+    }),
+  });
+  if (res.ok) window.location.reload();
+});
+
+async function deleteManaged(kind, id, btn) {
+  const res = await fetch(`/api/manage/${kind}/${id}`, { method: "DELETE" });
+  if (res.ok) btn.closest("tr")?.remove();
+}
+</script>
+{% endblock %}

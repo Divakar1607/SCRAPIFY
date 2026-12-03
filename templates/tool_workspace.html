@@ -1,0 +1,103 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — {{ page_heading }}{% endblock %}
+{% block page_title %}{{ page_heading }}{% endblock %}
+
+{% block content %}
+<section class="glass-card" style="padding:1.5rem; margin-bottom:1.5rem;">
+  <form id="tool-form">
+    {% if tool_mode == 'assistant' %}
+      <div class="form-group">
+        <label for="tool-question">Ask the Smart Scraping Assistant</label>
+        <input type="text" id="tool-question" class="input-control" placeholder="e.g. How do I fix HTTP 403 or find CSS selectors?" required />
+      </div>
+    {% elif tool_mode == 'cleaning' %}
+      <div class="form-group">
+        <label for="tool-clean-text">Paste Raw Records (one per line)</label>
+        <textarea id="tool-clean-text" class="input-control" rows="5" placeholder="  &lt;b&gt;Quantum Computing&lt;/b&gt;  &#10;  Quantum Computing  "></textarea>
+      </div>
+    {% elif tool_mode == 'compare' %}
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="tool-old-text">Previous Snapshot / Text A</label>
+          <textarea id="tool-old-text" class="input-control" rows="5" placeholder="Line 1&#10;Line 2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tool-new-text">Current Snapshot / Text B</label>
+          <textarea id="tool-new-text" class="input-control" rows="5" placeholder="Line 1&#10;Line 3"></textarea>
+        </div>
+      </div>
+    {% elif tool_mode == 'batch' %}
+      <div class="form-group">
+        <label for="tool-batch-urls">Batch URLs (one per line, max 10)</label>
+        <textarea id="tool-batch-urls" class="input-control" rows="4" placeholder="https://example.com&#10;https://news.ycombinator.com"></textarea>
+      </div>
+    {% else %}
+      <div class="form-grid">
+        <div class="form-group" style="grid-column: span 2;">
+          <label for="tool-url">Target Website / Feed / Sitemap URL</label>
+          <input type="url" id="tool-url" class="input-control" placeholder="https://example.com" />
+        </div>
+        {% if tool_mode == 'links' %}
+        <div class="form-group" style="justify-content:flex-end;">
+          <label style="display:flex; align-items:center; gap:0.5rem;">
+            <input type="checkbox" id="tool-check-broken" /> Check Broken Links (HTTP Status)
+          </label>
+        </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div style="margin-top:1rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+      <button type="submit" class="btn btn-primary">⚡ Run {{ page_heading }}</button>
+      {% if tool_mode not in ['assistant', 'cleaning', 'compare'] %}
+      <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+        <input type="checkbox" id="tool-demo" />
+        <span class="badge badge-demo">🧪 Demo Mode</span>
+      </label>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<section id="tool-output" class="glass-card" style="padding:1.5rem; display:none;">
+  <h3 style="margin-top:0;">Results</h3>
+  <div id="tool-output-body"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("tool-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const mode = "{{ tool_mode }}";
+  const outBox = document.getElementById("tool-output");
+  const outBody = document.getElementById("tool-output-body");
+  outBox.style.display = "block";
+  outBody.innerHTML = '<div style="color:var(--text-secondary);">Processing...</div>';
+
+  const payload = { mode, demo_mode: document.getElementById("tool-demo")?.checked || false };
+  if (mode === "assistant") payload.question = document.getElementById("tool-question").value;
+  else if (mode === "cleaning") payload.items = document.getElementById("tool-clean-text").value;
+  else if (mode === "compare") {
+    payload.old_text = document.getElementById("tool-old-text").value;
+    payload.new_text = document.getElementById("tool-new-text").value;
+  } else if (mode === "batch") payload.urls = document.getElementById("tool-batch-urls").value;
+  else {
+    payload.url = document.getElementById("tool-url").value;
+    if (mode === "links") payload.check_broken = document.getElementById("tool-check-broken")?.checked || false;
+  }
+
+  const res = await fetch("/api/tools/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    outBody.innerHTML = `<div class="badge badge-failed">${data.error || "Request failed"}</div>`;
+    return;
+  }
+  outBody.innerHTML = `<pre class="html-code">${JSON.stringify(data, null, 2)}</pre>`;
+});
+</script>
+{% endblock %}
