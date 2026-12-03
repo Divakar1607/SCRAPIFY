@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2ddea05a14",
+    "action": "scrape_success",
+    "detail": "https://demo.scrapify.local/tech-headlines (6 records)",
+    "status": "success",
+    "timestamp": "2026-12-03T09:09:15.988928+00:00"
+  },
+  {
+    "id": "dfba8fd516",
+    "action": "export",
+    "detail": "Exported 8b993b64f8 as json",
+    "status": "success",
+    "timestamp": "2026-12-03T09:09:16.038894+00:00"
+  },
+  {
+    "id": "365d805dec",
+    "action": "export",
+    "detail": "Exported 8b993b64f8 as txt",
+    "status": "success",
+    "timestamp": "2026-12-03T09:09:16.118595+00:00"
+  },
+  {
+    "id": "b337789410",
+    "action": "export",
+    "detail": "Exported 8b993b64f8 as csv",
+    "status": "success",
+    "timestamp": "2026-12-03T09:09:16.222878+00:00"
+  },
+  {
+    "id": "b44f7d4e55",
+    "action": "export",
+    "detail": "Exported 8b993b64f8 as xlsx",
+    "status": "success",
+    "timestamp": "2026-12-03T09:09:19.222015+00:00"
+  },
+  {
+    "id": "55ebf0c7c8",
+    "action": "export",
+    "detail": "Exported 8b993b64f8 as pdf",
+    "status": "success",
+    "timestamp": "2026-12-03T09:09:20.857085+00:00"
+  }
+]

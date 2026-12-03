@@ -1,0 +1,10 @@
+[
+  {
+    "id": "65dcff6121",
+    "title": "Scraping Completed",
+    "message": "Extracted 6 headlines from demo.scrapify.local",
+    "level": "success",
+    "read": false,
+    "created_at": "2026-12-03T09:09:15.988928+00:00"
+  }
+]
