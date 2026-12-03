@@ -1,0 +1,30 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — Saved Collections{% endblock %}
+{% block page_title %}Saved Collections{% endblock %}
+
+{% block content %}
+{% if items %}
+<div class="grid-3">
+  {% for item in items %}
+  <article class="glass-card card-3d" style="padding:1.3rem; display:flex; flex-direction:column; gap:0.7rem;">
+    <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--orange-light);">
+      <span>{{ item.type|upper }}</span>
+      <span>{{ item.source }}</span>
+    </div>
+    <p style="margin:0; font-weight:500;">{{ item.content }}</p>
+    {% if item.author %}
+      <div style="font-size:0.85rem; color:var(--violet);">— {{ item.author }}</div>
+    {% endif %}
+    <div style="margin-top:auto; display:flex; gap:0.5rem;">
+      <button type="button" class="btn btn-secondary btn-sm copy-text-btn" data-copy="{{ item.content }}">📋 Copy</button>
+      <button type="button" class="btn btn-danger btn-sm delete-saved-btn" data-id="{{ item.id }}">Remove</button>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="glass-card" style="padding:2rem; text-align:center; color:var(--text-secondary);">
+  No saved items yet. Save headlines or quotes from their pages!
+</div>
+{% endif %}
+{% endblock %}

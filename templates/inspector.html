@@ -1,0 +1,39 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — HTML Inspector{% endblock %}
+{% block page_title %}Custom HTML Inspector{% endblock %}
+
+{% block content %}
+<section class="glass-card" style="padding:1.5rem; margin-bottom:1.5rem;">
+  <form id="inspector-form" class="form-grid">
+    <div class="form-group" style="grid-column: span 2;">
+      <label for="inspect-url">Website URL</label>
+      <input type="url" id="inspect-url" class="input-control" placeholder="https://example.com" required />
+    </div>
+    <div class="form-group">
+      <label for="inspect-selector">CSS Selector (Optional)</label>
+      <input type="text" id="inspect-selector" class="input-control" placeholder="e.g. h2, .article-title, a" />
+    </div>
+    <div class="form-group" style="justify-content:flex-end;">
+      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+        <input type="checkbox" id="inspect-demo-toggle" />
+        <span class="badge badge-demo">Demo HTML</span>
+      </label>
+      <button type="submit" class="btn btn-primary" style="margin-top:0.4rem;">🔍 Inspect HTML</button>
+    </div>
+  </form>
+  <div id="inspect-error" style="color:#FCA5A5; margin-top:0.8rem; font-size:0.9rem;"></div>
+</section>
+
+<div id="inspector-results" class="inspector-split" style="display:none;">
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 style="margin-top:0;">HTML Structure &amp; Source</h3>
+    <div id="inspect-counts" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;"></div>
+    <pre class="html-code" id="inspect-html-preview"></pre>
+  </div>
+
+  <div class="glass-card" style="padding:1.4rem;">
+    <h3 style="margin-top:0;">Extracted Elements Preview</h3>
+    <div id="inspect-extracted-preview" style="max-height:480px; overflow:auto; display:grid; gap:0.75rem;"></div>
+  </div>
+</div>
+{% endblock %}

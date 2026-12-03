@@ -1,0 +1,127 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — Dashboard{% endblock %}
+{% block page_title %}Overview &amp; New Scraping Task{% endblock %}
+
+{% block content %}
+<div class="grid-4" style="margin-bottom:1.8rem;">
+  <div class="glass-card card-3d" style="padding:1.3rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Total Scraping Tasks</div>
+    <div style="font-size:2rem; font-weight:800;" class="gradient-text">{{ stats.total_tasks }}</div>
+  </div>
+  <div class="glass-card card-3d" style="padding:1.3rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Headlines Extracted</div>
+    <div style="font-size:2rem; font-weight:800; color:var(--orange-light);">{{ stats.total_headlines }}</div>
+  </div>
+  <div class="glass-card card-3d" style="padding:1.3rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Quotes Extracted</div>
+    <div style="font-size:2rem; font-weight:800; color:var(--violet);">{{ stats.total_quotes }}</div>
+  </div>
+  <div class="glass-card card-3d" style="padding:1.3rem;">
+    <div style="color:var(--text-secondary); font-size:0.85rem;">Successful Requests</div>
+    <div style="font-size:2rem; font-weight:800; color:#86EFAC;">{{ stats.successful_requests }}</div>
+  </div>
+</div>
+
+<section class="glass-card" style="padding:1.6rem; margin-bottom:1.8rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.2rem;">
+    <div>
+      <h2 style="margin:0;">New Scraping Task</h2>
+      <p style="margin:0.2rem 0 0; color:var(--text-secondary); font-size:0.9rem;">Enter a public URL or enable Demo Mode to test offline.</p>
+    </div>
+    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+      <input type="checkbox" id="demo-mode-toggle" />
+      <span class="badge badge-demo">🧪 Sample Demo Mode</span>
+    </label>
+  </div>
+
+  <form id="scrape-form">
+    <div class="form-grid">
+      <div class="form-group" style="grid-column: span 2;">
+        <label for="scrape-url">Website URL</label>
+        <input type="url" id="scrape-url" class="input-control" placeholder="https://news.ycombinator.com" required />
+      </div>
+      <div class="form-group">
+        <label for="extraction-type">Extraction Type</label>
+        <select id="extraction-type" class="input-control">
+          <option value="headlines">Technology Headlines</option>
+          <option value="quotes">Interesting Quotes</option>
+          <option value="custom">Custom HTML Extraction</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="max-results">Maximum Results</label>
+        <input type="number" id="max-results" class="input-control" value="20" min="1" max="100" />
+      </div>
+      <div class="form-group">
+        <label for="output-format">Output Format</label>
+        <select id="output-format" class="input-control">
+          <option value="json">JSON</option>
+          <option value="txt">TXT</option>
+          <option value="csv">CSV</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="css-selector">Custom CSS Selector (Optional)</label>
+        <input type="text" id="css-selector" class="input-control" placeholder="e.g. h2.title or .quote" />
+      </div>
+    </div>
+
+    <div style="margin-top:1.2rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+      <button type="submit" class="btn btn-primary" id="start-scrape-btn">⚡ START SCRAPING</button>
+      <span id="scrape-status-msg" style="font-size:0.9rem; color:var(--text-secondary);"></span>
+    </div>
+  </form>
+
+  <div id="live-progress-box" style="display:none; margin-top:1.4rem; padding-top:1.2rem; border-top:1px solid rgba(168,85,247,0.18);">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+      <strong>Live Scraping Pipeline</strong>
+      <span id="live-metrics" style="font-size:0.85rem; color:var(--orange-light);"></span>
+    </div>
+    <div class="stages-list" id="stages-list"></div>
+    <div id="live-result-actions" style="margin-top:1rem;"></div>
+  </div>
+</section>
+
+<section class="glass-card" style="padding:1.6rem;">
+  <h3 style="margin-top:0;">Recent Scraping Tasks</h3>
+  {% if recent_tasks %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Type</th>
+          <th>Records</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in recent_tasks %}
+        <tr>
+          <td>{{ t.domain }} {% if t.is_demo %}<span class="badge badge-demo">Demo</span>{% endif %}</td>
+          <td>{{ t.extraction_type }}</td>
+          <td>{{ t.total_records }}</td>
+          <td>
+            {% if t.status == 'success' %}
+              <span class="badge badge-success">HTTP {{ t.http_status }}</span>
+            {% else %}
+              <span class="badge badge-failed">Failed</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="/results/{{ t.task_id }}" class="btn btn-secondary btn-sm">View</a>
+            {% if t.status == 'success' %}
+              <a href="/export/{{ t.task_id }}/{{ t.output_format or 'json' }}" class="btn btn-primary btn-sm">Download</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--text-secondary);">No scraping tasks yet. Start your first extraction above!</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — Settings &amp; Documentation{% endblock %}
+{% block page_title %}Settings &amp; Documentation{% endblock %}
+
+{% block content %}
+<div class="grid-3">
+  <div class="glass-card" style="padding:1.5rem;">
+    <h3 class="gradient-text" style="margin-top:0;">1. HTTP Requests</h3>
+    <p style="color:var(--text-secondary); font-size:0.92rem;">
+      SCRAPIFY uses Python <code>requests</code> with a 10-second timeout, 5 MB response cap, and strict SSRF validation that blocks localhost and private IP ranges.
+    </p>
+  </div>
+  <div class="glass-card" style="padding:1.5rem;">
+    <h3 class="gradient-text" style="margin-top:0;">2. HTML Parsing</h3>
+    <p style="color:var(--text-secondary); font-size:0.92rem;">
+      <code>BeautifulSoup4</code> with <code>lxml</code> inspects <code>h1–h3</code> tags, quote blocks, and custom CSS selectors while cleaning HTML entities and duplicates.
+    </p>
+  </div>
+  <div class="glass-card" style="padding:1.5rem;">
+    <h3 class="gradient-text" style="margin-top:0;">3. Structured Exports</h3>
+    <p style="color:var(--text-secondary); font-size:0.92rem;">
+      Every successful task can be downloaded as clean <strong>TXT</strong>, structured <strong>JSON</strong>, or UTF-8 <strong>CSV</strong> from Results or History.
+    </p>
+  </div>
+</div>
+{% endblock %}

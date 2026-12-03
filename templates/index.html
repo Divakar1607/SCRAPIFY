@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCRAPIFY — Extract. Organize. Discover.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <canvas id="bg-particles"></canvas>
+  <div class="ambient-orb orb-purple"></div>
+  <div class="ambient-orb orb-orange"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="brand-logo">
+        <div class="logo-cube">⚡</div>
+        <span class="gradient-text">SCRAPIFY</span>
+      </a>
+      <div class="nav-links">
+        <a href="#intro-video" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="/settings">Documentation</a>
+        <a href="/dashboard">Dashboard</a>
+      </div>
+      <div style="display:flex; gap:0.6rem; align-items:center;">
+        <a href="/dashboard" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- INTRO VIDEO FIRST -->
+  <section id="intro-video" class="intro-video-section">
+    <div class="intro-video-frame">
+      <video id="scrapify-intro-video" autoplay muted loop playsinline controls>
+        <source src="{{ url_for('static', filename='videos/intro.mp4') }}" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="intro-video-overlay">
+        <div>
+          <span class="intro-badge">🎬 SCRAPIFY Intro Experience</span>
+          <h2 style="margin:0.4rem 0 0; font-size:1.3rem;">Extract. Organize. Discover.</h2>
+        </div>
+        <div style="display:flex; gap:0.75rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-mute-btn">🔊 Unmute</button>
+          <a href="#hero" class="btn btn-primary btn-sm">Explore Platform ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D HERO SECTION -->
+  <section id="hero" class="hero-section">
+    <div>
+      <span class="intro-badge" style="margin-bottom:1rem;">🚀 Smart Web Scraper for Headlines &amp; Quotes</span>
+      <h1 class="hero-title">
+        TURN THE WEB INTO <span class="gradient-text">STRUCTURED DATA.</span>
+      </h1>
+      <p class="hero-desc">
+        Extract technology headlines, discover interesting quotes, inspect live HTML elements, and transform website content into clean TXT, JSON, and CSV files with SCRAPIFY.
+      </p>
+      <div class="hero-actions">
+        <a href="/dashboard" class="btn btn-primary">Start Scraping →</a>
+        <a href="#features" class="btn btn-secondary">Explore Features</a>
+      </div>
+    </div>
+
+    <div class="hero-3d-stage">
+      <div class="floating-browser" id="hero-3d-browser">
+        <div class="browser-bar">
+          <span class="dot dot-orange"></span>
+          <span class="dot dot-purple"></span>
+          <span class="dot dot-violet"></span>
+          <div class="browser-url">https://techpulse.example/headlines</div>
+        </div>
+        <div class="pipeline-box">
+          <div class="code-snippet">
+            &lt;h2 class="headline"&gt;Quantum Error Correction Breakthrough&lt;/h2&gt;<br/>
+            &lt;div class="quote"&gt;"Simplicity is the soul of efficiency."&lt;/div&gt;
+          </div>
+          <div class="pipeline-arrow">⬇ BeautifulSoup4 + Smart Cleaner ⬇</div>
+          <div class="doc-badges">
+            <div class="doc-pill">📄 TXT</div>
+            <div class="doc-pill">{ } JSON</div>
+            <div class="doc-pill">📊 CSV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section-wrap">
+    <div class="section-header">
+      <h2>Powerful <span class="gradient-text">Extraction Suite</span></h2>
+      <p>Built with Python, Requests, BeautifulSoup4, and Flask for speed and reliability.</p>
+    </div>
+    <div class="grid-3">
+      <div class="glass-card card-3d feature-card">
+        <div class="feature-icon">📰</div>
+        <h3>Technology Headlines</h3>
+        <p style="color:var(--text-secondary);">Extract h1–h3 headlines, article URLs, source domains, and real publication timestamps.</p>
+      </div>
+      <div class="glass-card card-3d feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Quotes &amp; Authors</h3>
+        <p style="color:var(--text-secondary);">Collect clean, entity-decoded quotes with author attribution and category tags.</p>
+      </div>
+      <div class="glass-card card-3d feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Custom HTML Inspector</h3>
+        <p style="color:var(--text-secondary);">Inspect headings, paragraphs, links, images, and test custom CSS selectors live.</p>
+      </div>
+      <div class="glass-card card-3d feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>SSRF &amp; Security Guard</h3>
+        <p style="color:var(--text-secondary);">Blocks localhost, private IPs, unsafe redirects, and enforces strict timeouts.</p>
+      </div>
+      <div class="glass-card card-3d feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>TXT, JSON &amp; CSV Export</h3>
+        <p style="color:var(--text-secondary);">Download structured datasets ready for spreadsheets, scripts, or reports.</p>
+      </div>
+      <div class="glass-card card-3d feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3>Bundled Demo Mode</h3>
+        <p style="color:var(--text-secondary);">Test the full scraping pipeline offline using clearly labelled sample HTML.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="section-wrap">
+    <div class="section-header">
+      <h2>How <span class="gradient-text">SCRAPIFY</span> Works</h2>
+      <p>From raw HTML to clean structured data in 3 steps.</p>
+    </div>
+    <div class="grid-3">
+      <div class="glass-card feature-card">
+        <h3 class="gradient-text">1. HTTP Request</h3>
+        <p style="color:var(--text-secondary);">Validates the public URL and fetches HTML safely via Python Requests.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <h3 class="gradient-text">2. Parse &amp; Clean</h3>
+        <p style="color:var(--text-secondary);">BeautifulSoup4 extracts target tags while removing duplicates and extra whitespace.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <h3 class="gradient-text">3. Export &amp; Discover</h3>
+        <p style="color:var(--text-secondary);">View results in the 3D dashboard or download as TXT, JSON, or CSV.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

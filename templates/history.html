@@ -1,0 +1,58 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — Extraction History{% endblock %}
+{% block page_title %}Extraction History{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="padding:1.2rem; margin-bottom:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+  <input type="text" id="history-search" class="input-control" placeholder="Search by website or URL..." style="flex:1; min-width:220px;" />
+</div>
+
+<div class="glass-card" style="padding:1.4rem;">
+  {% if history %}
+  <div class="table-wrap">
+    <table id="history-table">
+      <thead>
+        <tr>
+          <th>Task ID</th>
+          <th>Website</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Records</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in history %}
+        <tr data-domain="{{ (h.domain ~ ' ' ~ h.url)|lower }}">
+          <td><code>{{ h.task_id }}</code></td>
+          <td>{{ h.domain }} {% if h.is_demo %}<span class="badge badge-demo">Demo</span>{% endif %}</td>
+          <td>{{ h.extraction_type }}</td>
+          <td>{{ h.created_at[:19]|replace('T', ' ') }}</td>
+          <td>{{ h.total_records }}</td>
+          <td>
+            {% if h.status == 'success' %}
+              <span class="badge badge-success">Success</span>
+            {% else %}
+              <span class="badge badge-failed">Failed</span>
+            {% endif %}
+          </td>
+          <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="/results/{{ h.task_id }}" class="btn btn-secondary btn-sm">Open</a>
+            {% if h.status == 'success' %}
+              <a href="/export/{{ h.task_id }}/json" class="btn btn-primary btn-sm">JSON</a>
+              <a href="/export/{{ h.task_id }}/csv" class="btn btn-secondary btn-sm">CSV</a>
+              <a href="/export/{{ h.task_id }}/txt" class="btn btn-secondary btn-sm">TXT</a>
+            {% endif %}
+            <button type="button" class="btn btn-danger btn-sm delete-history-btn" data-id="{{ h.task_id }}">Delete</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--text-secondary);">No extraction history recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

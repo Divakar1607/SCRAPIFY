@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SCRAPIFY Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <canvas id="bg-particles"></canvas>
+  <div class="ambient-orb orb-purple"></div>
+  <div class="ambient-orb orb-orange"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" style="overflow-y:auto;">
+      <a href="/" class="brand-logo">
+        <div class="logo-cube">⚡</div>
+        <span class="gradient-text">SCRAPIFY</span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="sidebar-link {% if request.path in ['/dashboard', '/scrape'] %}active{% endif %}">📊 {{ t.overview }}</a>
+        <a href="/headlines" class="sidebar-link {% if request.path == '/headlines' %}active{% endif %}">📰 {{ t.headlines }}</a>
+        <a href="/quotes" class="sidebar-link {% if request.path == '/quotes' %}active{% endif %}">💬 {{ t.quotes }}</a>
+        <a href="/articles" class="sidebar-link {% if request.path == '/articles' %}active{% endif %}">📄 {{ t.articles }}</a>
+        <a href="/rss" class="sidebar-link {% if request.path == '/rss' %}active{% endif %}">📡 {{ t.rss }}</a>
+        <a href="/inspector" class="sidebar-link {% if request.path in ['/inspector', '/playground'] %}active{% endif %}">🔍 {{ t.inspector }}</a>
+        <a href="/selector-builder" class="sidebar-link {% if request.path == '/selector-builder' %}active{% endif %}">🎯 {{ t.selector_builder }}</a>
+        <a href="/sitemap" class="sidebar-link {% if request.path == '/sitemap' %}active{% endif %}">🗺️ {{ t.sitemap }}</a>
+        <a href="/links" class="sidebar-link {% if request.path == '/links' %}active{% endif %}">🔗 {{ t.links }}</a>
+        <a href="/images" class="sidebar-link {% if request.path == '/images' %}active{% endif %}">🖼️ {{ t.images }}</a>
+        <a href="/batch" class="sidebar-link {% if request.path == '/batch' %}active{% endif %}">📦 {{ t.batch }}</a>
+        <a href="/compare" class="sidebar-link {% if request.path == '/compare' %}active{% endif %}">⚖️ {{ t.compare }}</a>
+        <a href="/monitor" class="sidebar-link {% if request.path == '/monitor' %}active{% endif %}">🔔 {{ t.monitor }}</a>
+        <a href="/assistant" class="sidebar-link {% if request.path == '/assistant' %}active{% endif %}">🤖 {{ t.assistant }}</a>
+        <a href="/cleaning" class="sidebar-link {% if request.path == '/cleaning' %}active{% endif %}">🧹 {{ t.cleaning }}</a>
+        <a href="/analytics" class="sidebar-link {% if request.path == '/analytics' %}active{% endif %}">📈 {{ t.analytics }}</a>
+        <a href="/templates-manager" class="sidebar-link {% if request.path == '/templates-manager' %}active{% endif %}">🧩 {{ t.templates }}</a>
+        <a href="/scheduled" class="sidebar-link {% if request.path == '/scheduled' %}active{% endif %}">⏰ {{ t.scheduled }}</a>
+        <a href="/workspaces" class="sidebar-link {% if request.path == '/workspaces' %}active{% endif %}">🗂️ {{ t.workspaces }}</a>
+        <a href="/history" class="sidebar-link {% if request.path == '/history' %}active{% endif %}">🕒 {{ t.history }}</a>
+        <a href="/saved-collections" class="sidebar-link {% if request.path == '/saved-collections' %}active{% endif %}">⭐ {{ t.saved }}</a>
+        <a href="/downloads" class="sidebar-link {% if request.path == '/downloads' %}active{% endif %}">⬇️ {{ t.downloads }}</a>
+        <a href="/notifications" class="sidebar-link {% if request.path == '/notifications' %}active{% endif %}">🔔 {{ t.notifications }} ({{ unread_notifications }})</a>
+        <a href="/audit-logs" class="sidebar-link {% if request.path == '/audit-logs' %}active{% endif %}">📜 {{ t.audit_logs }}</a>
+        <a href="/api-docs" class="sidebar-link {% if request.path == '/api-docs' %}active{% endif %}">🔌 {{ t.api_docs }}</a>
+        <a href="/settings" class="sidebar-link {% if request.path == '/settings' %}active{% endif %}">⚙️ {{ t.settings }}</a>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <button class="btn btn-secondary btn-sm mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <span style="font-weight:600;">{% block page_title %}Dashboard{% endblock %}</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="switchLanguage('{{ 'ta' if current_lang == 'en' else 'en' }}')">
+            🌐 {{ 'தமிழ்' if current_lang == 'en' else 'English' }}
+          </button>
+          <span id="current-date"></span>
+          <a href="/" class="btn btn-secondary btn-sm">🏠 Landing</a>
+        </div>
+      </header>
+
+      <main class="content-pad">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script>
+    async function switchLanguage(lang) {
+      await fetch(`/api/language/${lang}`, { method: 'POST' });
+      window.location.reload();
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

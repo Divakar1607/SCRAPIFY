@@ -1,0 +1,61 @@
+{% extends "base_dashboard.html" %}
+{% block title %}SCRAPIFY — Extraction Results{% endblock %}
+{% block page_title %}Extraction Results{% endblock %}
+
+{% block content %}
+{% if task %}
+<section class="glass-card" style="padding:1.5rem; margin-bottom:1.5rem;">
+  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; align-items:center;">
+    <div>
+      <h2 style="margin:0;">{{ task.domain }} {% if task.is_demo %}<span class="badge badge-demo">Demo</span>{% endif %}</h2>
+      <div style="color:var(--text-secondary); font-size:0.88rem; margin-top:0.3rem;">
+        Task <code>{{ task.task_id }}</code> • {{ task.extraction_type }} • {{ task.total_records }} records • {{ task.elapsed_ms }} ms • HTTP {{ task.http_status or 'N/A' }}
+      </div>
+    </div>
+    {% if task.status == 'success' %}
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <a href="/export/{{ task.task_id }}/txt" class="btn btn-secondary btn-sm">⬇ TXT</a>
+      <a href="/export/{{ task.task_id }}/json" class="btn btn-primary btn-sm">⬇ JSON</a>
+      <a href="/export/{{ task.task_id }}/csv" class="btn btn-secondary btn-sm">⬇ CSV</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="glass-card" style="padding:1.5rem;">
+  {% if task.records %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Extracted Content</th>
+          <th>Source / Author</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in task.records %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.title or r.quote or r.text }}</td>
+          <td>{{ r.author or r.source or '' }}</td>
+          <td>
+            <button type="button" class="btn btn-secondary btn-sm copy-text-btn" data-copy="{{ r.title or r.quote or r.text }}">📋 Copy</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--text-secondary);">{{ task.error or 'No records were extracted for this task.' }}</p>
+  {% endif %}
+</section>
+{% else %}
+<div class="glass-card" style="padding:2rem; text-align:center;">
+  <h3>Task Not Found</h3>
+  <a href="/history" class="btn btn-primary">Back to History</a>
+</div>
+{% endif %}
+{% endblock %}
